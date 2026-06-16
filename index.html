@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Know Better. Live Better.</title>
+<style>
+  :root{
+    --bone:#f3efe6; --bone-2:#ece6d8; --ink:#1c1b18; --ink-soft:#46443d;
+    --line:#d6cfbf; --line-2:#c4bba6;
+    /* certainty gradient — the page's data colour */
+    --c-proven:#1f6b4a; --c-strong:#5f8a3a; --c-suggestive:#c98a1e; --c-folklore:#9a948a;
+    --c-proven-bg:#e4efe6; --c-strong-bg:#eaefdf; --c-suggestive-bg:#f6ecd6; --c-folklore-bg:#e8e4da;
+    --paper-shadow:0 1px 0 #fff inset, 0 2px 14px rgba(40,36,28,.06);
+    --mono:"SFMono-Regular",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--bone);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 1px 1px, rgba(120,110,90,.05) 1px, transparent 0);
+    background-size:22px 22px;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-height:1.12}
+
+  /* ---------- sticky certainty nav ---------- */
+  nav.spine{
+    position:sticky;top:0;z-index:50;background:rgba(243,239,230,.86);
+    backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);
+  }
+  nav.spine .wrap{display:flex;align-items:center;gap:18px;height:54px;
+    font-size:13px;letter-spacing:.02em;overflow-x:auto;scrollbar-width:none}
+  nav.spine .wrap::-webkit-scrollbar{display:none}
+  nav.spine a{color:var(--ink-soft);text-decoration:none;white-space:nowrap;
+    font-family:var(--mono);font-size:12px;padding:4px 0;border-bottom:2px solid transparent}
+  nav.spine a:hover,nav.spine a:focus-visible{color:var(--ink);border-color:var(--ink)}
+  nav.spine .brand{font-family:var(--serif);font-size:15px;font-weight:700;
+    color:var(--ink);letter-spacing:0;margin-right:8px;white-space:nowrap;flex-shrink:0}
+
+  /* ---------- hero: the ladder ---------- */
+  header.hero{padding:72px 0 40px}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--c-suggestive);margin:0 0 18px}
+  header.hero h1{font-size:clamp(34px,6.5vw,60px);margin:0 0 10px}
+  header.hero .sub{font-size:clamp(18px,2.4vw,21px);color:var(--ink-soft);
+    max-width:30em;margin:0 0 40px}
+  header.hero .sub b{color:var(--ink);font-weight:600}
+
+  .ladder{border:1px solid var(--line-2);border-radius:10px;overflow:hidden;
+    box-shadow:var(--paper-shadow);background:#fffdf8}
+  .rung{display:grid;grid-template-columns:118px 1fr;align-items:stretch;
+    border-top:1px solid var(--line);position:relative}
+  .rung:first-child{border-top:none}
+  .rung .tier{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+    text-transform:uppercase;display:flex;align-items:center;padding:14px 14px;
+    font-weight:600;color:#fff;line-height:1.25}
+  .rung .body{padding:14px 18px;font-size:15px}
+  .rung .body b{font-family:var(--serif);font-size:16.5px;display:block;margin-bottom:1px}
+  .rung[data-t=proven] .tier{background:var(--c-proven)}
+  .rung[data-t=strong] .tier{background:var(--c-strong)}
+  .rung[data-t=suggestive] .tier{background:var(--c-suggestive)}
+  .rung[data-t=folklore] .tier{background:var(--c-folklore)}
+  .scrolljog{margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+  .scrolljog a{color:var(--ink)}
+
+  /* ---------- generic section ---------- */
+  section{padding:54px 0;border-top:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px;
+    display:flex;align-items:center;gap:10px}
+  .kicker .n{color:var(--c-suggestive);font-weight:700}
+  section h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px}
+  section .lead{font-size:19px;color:var(--ink-soft);max-width:34em;margin:0 0 28px}
+  p{margin:0 0 16px}
+  p.body{max-width:36em}
+  a.inline{color:var(--c-proven);text-decoration-thickness:1px;text-underline-offset:2px}
+
+  /* method cards */
+  .method{border:1px solid var(--line-2);border-radius:9px;background:#fffdf8;
+    padding:20px 22px;margin:0 0 14px;box-shadow:var(--paper-shadow)}
+  .method h3{font-size:20px;margin:0 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .method h3 .tag{font-family:var(--mono);font-size:11px;letter-spacing:.04em;
+    text-transform:uppercase;padding:2px 7px;border-radius:99px;font-weight:600}
+  .tag.up{background:var(--c-proven-bg);color:var(--c-proven)}
+  .tag.mid{background:var(--c-suggestive-bg);color:#9a6a12}
+  .tag.low{background:var(--c-folklore-bg);color:#5c574e}
+  .method p{font-size:15.5px;margin:0 0 8px;color:var(--ink-soft)}
+  .method p:last-child{margin-bottom:0}
+  .method .key{color:var(--ink);font-weight:600}
+
+  /* pyramid */
+  .pyramid{display:flex;flex-direction:column;gap:4px;margin:8px 0 4px}
+  .pyramid .lvl{padding:9px 14px;border-radius:5px;font-size:14px;
+    font-family:var(--mono);display:flex;justify-content:space-between;align-items:center;
+    color:#fff;margin:0 auto;width:100%}
+  .pyramid .lvl .w{opacity:.85;font-size:11.5px}
+  .pyramid .l1{background:var(--c-proven);width:100%}
+  .pyramid .l2{background:#3f7d57;width:88%}
+  .pyramid .l3{background:var(--c-strong);width:74%}
+  .pyramid .l4{background:#9a8b2e;width:60%}
+  .pyramid .l5{background:var(--c-suggestive);width:46%}
+  .pyramid .l6{background:#b98c4e;width:32%}
+  .pyramid .l7{background:var(--c-folklore);width:20%}
+  .pyramid-note{font-size:13px;color:var(--ink-soft);font-family:var(--mono);margin-top:10px}
+
+  /* the four claims table */
+  .claims{display:grid;gap:14px}
+  .claim{border:1px solid var(--line-2);border-radius:9px;background:#fffdf8;
+    overflow:hidden;box-shadow:var(--paper-shadow)}
+  .claim .top{display:flex;align-items:center;gap:14px;padding:15px 18px;cursor:pointer;
+    user-select:none}
+  .claim .grade{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;padding:5px 9px;border-radius:6px;color:#fff;white-space:nowrap;flex-shrink:0}
+  .claim[data-t=proven] .grade{background:var(--c-proven)}
+  .claim[data-t=strong] .grade{background:var(--c-strong)}
+  .claim[data-t=suggestive] .grade{background:var(--c-suggestive)}
+  .claim[data-t=folklore] .grade{background:var(--c-folklore)}
+  .claim .ttl{font-family:var(--serif);font-size:19px;font-weight:700;flex:1}
+  .claim .chev{font-family:var(--mono);color:var(--ink-soft);transition:transform .2s}
+  .claim.open .chev{transform:rotate(90deg)}
+  .claim .detail{max-height:0;overflow:hidden;transition:max-height .32s ease}
+  .claim .detail-inner{padding:2px 18px 18px;font-size:15.5px;color:var(--ink-soft)}
+  .claim .detail-inner p{margin:0 0 10px}
+  .claim .detail-inner p:last-child{margin:0}
+  .claim .detail-inner .verdict{color:var(--ink);font-weight:600;font-family:var(--serif);
+    font-size:16px;border-left:3px solid var(--line-2);padding-left:12px;margin:12px 0 0}
+
+  /* ---------- calculator ---------- */
+  #calc{border-top:3px double var(--line-2)}
+  .calc-grid{display:grid;grid-template-columns:1fr;gap:26px}
+  @media(min-width:760px){.calc-grid{grid-template-columns:340px 1fr;align-items:start}}
+  .panel{border:1px solid var(--line-2);border-radius:10px;background:#fffdf8;
+    padding:22px;box-shadow:var(--paper-shadow)}
+  .panel h3{font-size:16px;margin:0 0 16px;font-family:var(--mono);font-weight:600;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);
+    border-bottom:1px solid var(--line);padding-bottom:10px}
+  .field{margin:0 0 15px}
+  .field>label{display:block;font-size:13px;font-weight:600;margin:0 0 5px;color:var(--ink)}
+  .field .hint{font-size:11.5px;color:var(--ink-soft);font-family:var(--mono)}
+  input[type=number],select{width:100%;padding:9px 11px;border:1px solid var(--line-2);
+    border-radius:7px;font-size:15px;font-family:var(--sans);background:#fff;color:var(--ink)}
+  input[type=number]:focus,select:focus{outline:2px solid var(--c-proven);outline-offset:1px;border-color:transparent}
+  .seg{display:flex;border:1px solid var(--line-2);border-radius:7px;overflow:hidden}
+  .seg button{flex:1;border:none;background:#fff;padding:9px 6px;font-size:13px;cursor:pointer;
+    font-family:var(--sans);color:var(--ink-soft);font-weight:600}
+  .seg button.on{background:var(--ink);color:var(--bone)}
+  .seg button:focus-visible{outline:2px solid var(--c-proven);outline-offset:-2px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row-unit{display:grid;grid-template-columns:1fr 64px;gap:8px;align-items:end}
+  .calcbtn{width:100%;margin-top:6px;padding:13px;border:none;border-radius:8px;
+    background:var(--c-proven);color:#fff;font-size:15px;font-weight:700;cursor:pointer;
+    font-family:var(--sans);letter-spacing:.01em}
+  .calcbtn:hover{background:#185838}
+  .calcbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+  /* results */
+  .results{min-height:200px}
+  .placeholder{border:1.5px dashed var(--line-2);border-radius:10px;padding:40px 24px;
+    text-align:center;color:var(--ink-soft);font-family:var(--mono);font-size:14px}
+  .big-nums{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  .bn{border:1px solid var(--line-2);border-radius:9px;padding:16px 18px;background:#fffdf8;
+    position:relative;box-shadow:var(--paper-shadow)}
+  .bn .lab{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:4px}
+  .bn .val{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1}
+  .bn .val small{font-size:15px;color:var(--ink-soft);font-weight:400}
+  .bn .stamp{margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.03em;
+    text-transform:uppercase;display:inline-block;padding:2px 7px;border-radius:99px;font-weight:600}
+  .stamp.proven{background:var(--c-proven-bg);color:var(--c-proven)}
+  .stamp.strong{background:var(--c-strong-bg);color:#43631f}
+  .stamp.suggestive{background:var(--c-suggestive-bg);color:#8a5e12}
+  .stamp.folklore{background:var(--c-folklore-bg);color:#5c574e}
+
+  .blockttl{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-soft);margin:22px 0 12px;display:flex;align-items:center;gap:10px}
+  .blockttl::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* macro diagram */
+  .macro-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .donut{flex-shrink:0}
+  .macro-legend{flex:1;min-width:180px;display:flex;flex-direction:column;gap:9px}
+  .ml{display:flex;align-items:center;gap:10px;font-size:14px}
+  .ml .sw{width:13px;height:13px;border-radius:3px;flex-shrink:0}
+  .ml .nm{font-weight:600;flex:1}
+  .ml .gm{font-family:var(--mono);font-size:13px}
+  .ml .pc{font-family:var(--mono);font-size:11px;color:var(--ink-soft);width:42px;text-align:right}
+  .macro-note{font-size:12.5px;color:var(--ink-soft);margin-top:12px;font-family:var(--mono);line-height:1.5}
+
+  /* ---- energy-balance bucket ---- */
+  .bucket-block{border:1px solid var(--line-2);border-radius:10px;background:#fffdf8;
+    padding:20px 22px;box-shadow:var(--paper-shadow);margin-top:4px}
+  .bucket-layout{display:grid;grid-template-columns:175px minmax(0,1fr);gap:24px;align-items:start}
+  @media(max-width:620px){.bucket-layout{grid-template-columns:1fr;gap:18px}}
+  .bucket-stage{position:relative;display:flex;flex-direction:column;align-items:center}
+  .bucket-svg{display:block;width:100%;height:auto;max-width:200px;overflow:visible}
+  .bk-readout{display:flex;flex-direction:column;gap:13px}
+  .bk-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding-bottom:11px;border-bottom:1px solid var(--line)}
+  .bk-row:last-child{border-bottom:none;padding-bottom:0}
+  .bk-row .k{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
+  .bk-row .k small{display:block;text-transform:none;letter-spacing:0;font-size:11px;margin-top:2px}
+  .bk-row .v{font-family:var(--serif);font-size:24px;font-weight:700;white-space:nowrap}
+  .bk-row.intake .v{color:var(--c-suggestive)}
+  .bk-row.drain .v{color:var(--c-proven)}
+  .bk-row.over .v{color:#b23b2e}
+  .bk-row.over.zero .v{color:var(--ink-soft)}
+  .bk-slider{margin-top:6px}
+  .bk-slider label{display:flex;justify-content:space-between;font-family:var(--mono);
+    font-size:11px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+  .bk-slider input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:7px;
+    border-radius:99px;outline:none;cursor:pointer;
+    background:linear-gradient(90deg,var(--c-proven) 0%,var(--c-strong) 42%,var(--c-suggestive) 64%,#b23b2e 100%)}
+  .bk-slider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:22px;height:22px;border-radius:50%;background:#fffdf8;border:3px solid var(--ink);
+    cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.18)}
+  .bk-slider input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;
+    background:#fffdf8;border:3px solid var(--ink);cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.18)}
+  .bk-slider input[type=range]:focus-visible{box-shadow:0 0 0 3px rgba(31,107,74,.35)}
+  .bk-ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;
+    color:var(--ink-soft);margin-top:7px}
+  .bk-verdict{margin-top:14px;font-family:var(--serif);font-size:15px;line-height:1.4;
+    border-left:3px solid var(--line-2);padding-left:13px;transition:border-color .25s}
+  .bk-verdict b{font-weight:700}
+  .bk-stamp{font-family:var(--mono);font-size:10px;letter-spacing:.03em;text-transform:uppercase;
+    display:inline-block;padding:2px 8px;border-radius:99px;margin-top:9px;font-weight:600}
+  .bucket-svg .splash{transition:opacity .2s}
+  .fat-explain{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;
+    font-size:14.5px;color:var(--ink-soft);line-height:1.6}
+  .fat-explain h4{font-family:var(--serif);font-size:17px;margin:0 0 8px;color:var(--ink)}
+  .fat-explain p{margin:0 0 10px}
+  .fat-explain p:last-child{margin:0}
+  .fat-explain .step{font-family:var(--mono);font-size:11px;color:var(--c-proven);font-weight:700;margin-right:6px}
+  .fat-explain .vflag{font-family:var(--mono);font-size:10px;padding:1px 7px;border-radius:99px;
+    background:var(--c-suggestive-bg);color:#8a5e12;margin-left:4px;letter-spacing:.02em}
+
+  /* micro table */
+  .micro-cat{margin-top:18px}
+  .micro-cat h4{font-family:var(--serif);font-size:17px;margin:0 0 8px}
+  table.micro{width:100%;border-collapse:collapse;font-size:14px}
+  table.micro th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--ink-soft);font-weight:600;padding:6px 8px;
+    border-bottom:1px solid var(--line-2)}
+  table.micro td{padding:7px 8px;border-bottom:1px solid var(--line)}
+  table.micro td.amt{font-family:var(--mono);text-align:right;white-space:nowrap}
+  table.micro tr:hover td{background:var(--bone-2)}
+  .micro-flag{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:99px;
+    background:var(--c-suggestive-bg);color:#8a5e12;margin-left:6px}
+
+  .disclaimer{font-size:12.5px;color:var(--ink-soft);font-family:var(--mono);line-height:1.55;
+    border:1px solid var(--line-2);border-radius:8px;padding:14px 16px;background:var(--bone-2);margin-top:22px}
+
+  footer{border-top:1px solid var(--line);padding:40px 0 70px;font-size:13px;color:var(--ink-soft);
+    font-family:var(--mono);line-height:1.6}
+  footer b{color:var(--ink)}
+
+  details.src{margin-top:8px}
+  details.src summary{font-family:var(--mono);font-size:12px;color:var(--ink-soft);cursor:pointer}
+  details.src ul{font-size:13px;color:var(--ink-soft);margin:8px 0 0;padding-left:18px}
+  details.src li{margin-bottom:4px}
+
+  /* ---- 'good advice?' section ---- */
+  #advice{background:linear-gradient(180deg,rgba(201,138,30,.05),transparent)}
+  .advice-card{border:1px solid var(--line-2);border-radius:10px;background:#fffdf8;
+    padding:24px 26px;box-shadow:var(--paper-shadow);margin-bottom:18px}
+  .advice-card.warm{border-left:4px solid var(--c-suggestive)}
+  .advice-card h3{font-size:21px;margin:0 0 10px}
+  .advice-card p{font-size:16px;color:var(--ink-soft);margin:0 0 13px;line-height:1.62}
+  .advice-card p:last-child{margin:0}
+  .advice-card .em{color:var(--ink);font-weight:600}
+  .advice-quote{font-family:var(--serif);font-size:18px;font-style:italic;color:var(--ink);
+    border-left:3px solid var(--line-2);padding-left:16px;margin:4px 0 14px;line-height:1.45}
+  .checklist{list-style:none;padding:0;margin:6px 0 0}
+  .checklist li{font-size:15.5px;color:var(--ink-soft);padding:9px 0 9px 30px;position:relative;
+    border-bottom:1px solid var(--line);line-height:1.5}
+  .checklist li:last-child{border-bottom:none}
+  .checklist li::before{content:"?";position:absolute;left:0;top:8px;width:20px;height:20px;
+    background:var(--c-proven-bg);color:var(--c-proven);border-radius:50%;font-family:var(--mono);
+    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .advice-pull{background:var(--bone-2);border-radius:9px;padding:16px 18px;margin-top:16px;
+    font-size:15.5px;line-height:1.55}
+  .advice-pull b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<nav class="spine" aria-label="Sections">
+  <div class="wrap">
+    <span class="brand">Know Better. Live Better.</span>
+    <a href="#method">how it works</a>
+    <a href="#tools">fooling ourselves</a>
+    <a href="#meta">strong vs. weak proof</a>
+    <a href="#four">five claims</a>
+    <a href="#advice">good advice?</a>
+    <a href="#calc">calculator</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">How we know what's true</p>
+    <h1>Before you believe a health claim, ask one question: how does anyone actually know that?</h1>
+    <p class="sub">Not all health advice is equally true. Some of it is <b>proven</b>. Some of it is just <b>two things that happen together</b>, which isn't the same as one causing the other. And some of it is simply <b>an old saying that everyone repeats</b> — with no real proof behind it. This page shows you how to tell these apart. Then it builds you a simple food-and-calorie calculator that tells you, for every number, how sure we really are.</p>
+
+    <div class="ladder" id="ladder-hero">
+      <div class="rung" data-t="proven">
+        <div class="tier">Proven</div>
+        <div class="body"><b>Tested again and again — and we know why it works</b>Scientists ran careful experiments, the same result kept showing up, and we understand the reason behind it. This is as certain as health ever gets.</div>
+      </div>
+      <div class="rung" data-t="strong">
+        <div class="tier">Strong</div>
+        <div class="body"><b>Watched in huge numbers of people, over many years</b>Millions of people were followed for a long time and the pattern is clear — but no one could run the perfect experiment, so a little doubt remains about cause.</div>
+      </div>
+      <div class="rung" data-t="suggestive">
+        <div class="tier">Suggestive</div>
+        <div class="body"><b>Only small or shaky studies so far</b>There's a hint of something — but it comes from few people, short time periods, or studies that disagree with each other. Not solid yet.</div>
+      </div>
+      <div class="rung" data-t="folklore">
+        <div class="tier">Just a saying</div>
+        <div class="body"><b>Repeated so often it feels true</b>"Everybody knows it." But trace it back and you find a guess, an advertisement, or a number no one can explain. Popular does not mean true.</div>
+      </div>
+    </div>
+    <p class="scrolljog">↓ keep scrolling — we start with how it all works, and end at your <a href="#calc">calculator</a></p>
+  </div>
+</header>
+
+<!-- ===== 1. THE METHOD ===== -->
+<section id="method">
+  <div class="wrap">
+    <p class="kicker"><span class="n">01</span> Where the knowledge comes from</p>
+    <h2>How a health question actually gets answered</h2>
+    <p class="lead">Real health knowledge isn't simply handed down or "common sense." It's worked out carefully, step by step. Here are those steps — and where each one can go wrong.</p>
+
+    <div class="method">
+      <h3>1 — Ask a question you can actually test <span class="tag up">the start</span></h3>
+      <p>"Is this food healthy?" is too vague to test — healthy for whom, compared to what, measured how? But <span class="key">"Does eating more fibre every day lower cholesterol over three months?"</span> can be tested, because it says exactly what to do, what to compare it against, and what to measure. Vague questions only give vague answers.</p>
+    </div>
+
+    <div class="method">
+      <h3>2 — Make a guess, then try hard to prove yourself wrong <span class="tag up">the honest part</span></h3>
+      <p>A scientist starts with a guess (the fancy word is a <span class="key">hypothesis</span> — just a prediction waiting to be tested). The important bit: good science <span class="key">tries to prove the guess wrong</span>, not right. Anyone who only goes looking for proof that they're correct will always find it — and will fool themselves.</p>
+    </div>
+
+    <div class="method">
+      <h3>3 — Always compare two groups <span class="tag up">this is the key step</span></h3>
+      <p>One group gets the treatment; a similar group doesn't (that second group is called the <span class="key">control group</span>). The difference between them is the real effect. <span class="key">Without a comparison group, you just have a story</span> — because people often get better on their own, or feel better simply from being looked after and given attention.</p>
+    </div>
+
+    <div class="method">
+      <h3>4 — Decide who gets what by random chance <span class="tag up">the clever trick</span></h3>
+      <p>You can never perfectly match two groups of people — they differ in diet, genes, habits, and a thousand things you can't even measure. So instead, you split people into the two groups <span class="key">completely at random</span>, like a coin toss. That way, all those differences get spread evenly between both groups by chance. A study that does this is called a <span class="key">randomised controlled trial</span> — and it's the most trustworthy kind of single study there is.</p>
+    </div>
+
+    <div class="method">
+      <h3>5 — Ask: could this just be luck? <span class="tag mid">checking for flukes</span></h3>
+      <p>Any two groups of people differ a little by pure chance. So researchers ask: <span class="key">if the treatment did nothing at all, how likely is it we'd see a difference this big just by luck?</span> You may have seen the phrase <span class="key">"p &lt; 0.05"</span> — it roughly means "there's less than a 1-in-20 chance this result is a fluke." Helpful, but it is <em>not</em> proof, and it gets misused constantly. An even more honest measure is the <span class="key">confidence interval</span>, which simply shows the range the true answer probably falls within. A wide range means "honestly, we're not very sure yet."</p>
+    </div>
+
+    <div class="method">
+      <h3>6 — See if others can get the same result <span class="tag up">the real test</span></h3>
+      <p>One study on its own is just a rumour. <span class="key">It only becomes real knowledge when other independent teams repeat it and get the same answer.</span> Many famous health findings fell apart when others tried to repeat them and couldn't — this even has a name, the <span class="key">replication crisis</span>. It's exactly why one exciting headline or one study should never make you change what you do.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. THE TOOLS: blinding & bias ===== -->
+<section id="tools">
+  <div class="wrap">
+    <p class="kicker"><span class="n">02</span> Guarding against fooling ourselves</p>
+    <h2>"Blinding" — and the mistakes it prevents</h2>
+    <p class="lead">The biggest danger in a study isn't bad luck. It's the people running it accidentally seeing what they hoped to see. "Blinding" is the clever way scientists protect against this.</p>
+
+    <div class="method">
+      <h3>The placebo effect <span class="tag mid">the thing we're protecting against</span></h3>
+      <p>If you give someone a fake pill with no medicine in it (this is called a <span class="key">placebo</span>), they often truly feel better anyway — less pain, more energy. <span class="key">Just believing you're being treated can make you feel better.</span> So if the treated group improves, how do you know it was the treatment and not just their belief? You can't — unless the comparison group also believes they're getting something.</p>
+    </div>
+
+    <div class="method">
+      <h3>Single-blind: the patient doesn't know <span class="tag mid">level 1</span></h3>
+      <p>Here, <span class="key">the patient doesn't know</span> whether they got the real treatment or the fake one. This stops their beliefs from skewing the result. But there's still a gap: the researchers know — and they can give it away without meaning to, through a look or a tone of voice.</p>
+    </div>
+
+    <div class="method">
+      <h3>Double-blind: nobody in the room knows <span class="tag up">the gold standard</span></h3>
+      <p><span class="key">Neither the patient nor the researcher with them knows</span> who got the real treatment until the study is over. This stops the researcher from unconsciously treating the two groups differently or seeing improvement where they hoped to. When you hear a study described as <span class="key">"double-blind"</span>, that's a very good sign — it's the most trustworthy way to run a single study.</p>
+    </div>
+
+    <div class="method">
+      <h3>Triple-blind: even the number-crunchers don't know <span class="tag up">level 3</span></h3>
+      <p>One more layer: <span class="key">even the people analysing the results at the end don't know</span> which group is which — to them it's just "Group A" and "Group B." This stops them from leaning on the numbers, even unconsciously, to get the answer they were hoping for. The people deciding what it all means can't be swayed by what they wish were true.</p>
+    </div>
+
+    <div class="method">
+      <h3>The hidden third cause <span class="tag low">why "linked to" can fool you</span></h3>
+      <p>Years ago, coffee drinkers looked less healthy — until someone noticed coffee drinkers also <em>smoked</em> more back then. The smoking was doing the harm; coffee just happened to come along for the ride. That hidden extra cause has a name: a <span class="key">confounder</span> (a sneaky third thing that affects both). This is the single most important idea on this page: <span class="key">just because two things happen together does NOT mean one causes the other.</span> Remember that, and you'll already be ahead of most health advice online.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. META-ANALYSIS / hierarchy ===== -->
+<section id="meta">
+  <div class="wrap">
+    <p class="kicker"><span class="n">03</span> Some proof is stronger than other proof</p>
+    <h2>Stacking up the evidence</h2>
+    <p class="lead">Not every study counts the same. When you hear a health claim, the real question is: <em>what kind of proof is it standing on?</em> Here's the ranking, strongest at the top.</p>
+
+    <div class="pyramid" role="img" aria-label="Strength of evidence from strongest at top to weakest at bottom">
+      <div class="lvl l1">Many studies combined together <span class="w">strongest</span></div>
+      <div class="lvl l2">Several careful coin-toss experiments</div>
+      <div class="lvl l3">One careful coin-toss experiment</div>
+      <div class="lvl l4">Following large groups over years</div>
+      <div class="lvl l5">Comparing people who got sick vs. didn't</div>
+      <div class="lvl l6">One doctor's report or expert opinion</div>
+      <div class="lvl l7">A personal story or old tradition <span class="w">weakest</span></div>
+    </div>
+    <p class="pyramid-note">↑ Higher up = better protected against luck and bias. To judge any claim, just ask: how high on this ladder is its best proof?</p>
+
+    <div class="method" style="margin-top:26px">
+      <h3>Combining many studies into one big answer <span class="tag up">the top of the ladder</span></h3>
+      <p>A single small study of 40 people is easily fooled by luck. So researchers gather many studies on the same question and combine them into one giant pool of evidence — this is called a <span class="key">meta-analysis</span>. Twenty small studies that each said "maybe" can add up to one confident "yes."</p>
+      <p>But there's a catch: <span class="key">if you combine bad studies, you just get a confident bad answer.</span> There's also a sneaky problem called <span class="key">publication bias</span> — exciting results get published, while boring "this didn't work" results quietly get shelved and never seen. That can make a treatment look better than it really is. Good researchers go hunting for those missing, unpublished results.</p>
+    </div>
+
+    <div class="method">
+      <h3>Why we often can't run the perfect test <span class="tag low">an honest limit</span></h3>
+      <p>Here's something that shapes almost all diet advice, and it's worth sitting with: <span class="key">you can't take thousands of people and force them to eat one exact way for thirty years</span> just to see who lives longer. It's neither practical nor fair to them. So the questions we care about most — "what should I eat for a long, healthy life?" — usually can't reach the top of the ladder. We're often left with "follow large groups and watch," which can't fully prove cause. This isn't scientists being lazy; it's a real limit. And it's exactly why being a little humble and cautious is the right attitude with long-term health claims — including the ones on this page.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. THE FOUR CLAIMS ===== -->
+<section id="four">
+  <div class="wrap">
+    <p class="kicker"><span class="n">04</span> Let's try it out</p>
+    <h2>Five things everyone says — let's check each one</h2>
+    <p class="lead">Now you try the ladder yourself. People repeat these five as if they're equally true. They are not even close. Tap each one to see what the proof actually says.</p>
+
+    <div class="claims">
+      <div class="claim" data-t="proven">
+        <div class="top"><span class="grade">Proven</span><span class="ttl">"Eat fewer calories than you burn, and you lose weight"</span><span class="chev">▶</span></div>
+        <div class="detail"><div class="detail-inner">
+          <p>This one is about as certain as it gets. It rests on <span style="color:var(--ink);font-weight:600">basic physics, plus decades of strict studies</span> where people lived in research centres and every calorie they ate and burned was measured. Eat less energy than your body uses, and it draws on stored fat to make up the difference. Simple as that.</p>
+          <p>The honest catch isn't whether it's true — it's whether it's <em>easy</em>. Hunger, daily life, and the body slowly adjusting all make eating less hard to <em>stick with</em>. But that's about willpower and habits, not about whether the rule itself is correct.</p>
+          <p class="verdict">Bottom line: trust this one completely. The hard part is doing it, not believing it.</p>
+        </div></div>
+      </div>
+
+      <div class="claim" data-t="strong">
+        <div class="top"><span class="grade">Strong</span><span class="ttl">"Get 7 to 8 hours of sleep"</span><span class="chev">▶</span></div>
+        <div class="detail"><div class="detail-inner">
+          <p>This is backed by <span style="color:var(--ink);font-weight:600">following millions of people over many years.</span> Both too little and too much sleep go along with worse health, with the healthiest spot sitting around 7–8 hours. And we have good reasons why sleep matters, for memory, mood, and the body's repair.</p>
+          <p>The honest gap: this comes mostly from <em>watching</em> people, not from a perfect experiment (you can't force people to sleep badly for years). So a little doubt remains about which way the arrow points — maybe being unwell <em>causes</em> poor sleep, rather than the reverse. And the right amount varies a bit from person to person.</p>
+          <p class="verdict">Bottom line: a genuinely strong, sensible guideline — just not an iron law, and not the exact same number for everyone.</p>
+        </div></div>
+      </div>
+
+      <div class="claim" data-t="suggestive">
+        <div class="top"><span class="grade">It depends</span><span class="ttl">"Eat 1 gram of protein for every kilo you weigh"</span><span class="chev">▶</span></div>
+        <div class="detail"><div class="detail-inner">
+          <p>This isn't one fixed fact — it's <span style="color:var(--ink);font-weight:600">a round number sitting in the middle of several real ones.</span> The official minimum (called the <span style="color:var(--ink);font-weight:600">RDA</span> — the amount set just to stop you becoming deficient) is actually lower, about 0.8 grams per kilo. But that's only the "don't get sick" floor — not the "best for you" amount.</p>
+          <p>People building muscle, or older people trying to keep the muscle they have, often do better with more — somewhere around 1.2 to 2.0 grams per kilo, depending on the goal. So "1 gram per kilo" is just an easy number to remember in the middle. <span style="color:var(--ink);font-weight:600">The right amount really depends on you and what you're trying to do</span> — which is why the calculator below lets you choose.</p>
+          <p class="verdict">Bottom line: a fine rule of thumb — but it's a range, not a magic number.</p>
+        </div></div>
+      </div>
+
+      <div class="claim" data-t="folklore">
+        <div class="top"><span class="grade">Just a saying</span><span class="ttl">"Drink 8 glasses (3–4 litres) of water every day"</span><span class="chev">▶</span></div>
+        <div class="detail"><div class="detail-inner">
+          <p>This is the clearest example of a saying that <em>feels</em> scientific but isn't. <span style="color:var(--ink);font-weight:600">There's no solid proof behind a fixed daily water amount</span>, and the famous "8 glasses" can't be traced to any real study. It's often linked back to an old note from 1945 — whose very next line pointed out that most of that water already comes from your food.</p>
+          <p>In truth, how much water you need depends on your size, the weather, and how active you are. <span style="color:var(--ink);font-weight:600">About a fifth of your water comes from food anyway</span>, and for most healthy people, simply drinking when thirsty works perfectly well. The number just got repeated so many times it started to sound like a fact.</p>
+          <p class="verdict">Bottom line: yes, stay hydrated — but a strict daily litre target is a number no one can actually back up. This is what "just a saying" looks like.</p>
+        </div></div>
+      </div>
+
+      <div class="claim" data-t="proven">
+        <div class="top"><span class="grade">Proven</span><span class="ttl">"Move every day — and do some muscle-building too"</span><span class="chev">▶</span></div>
+        <div class="detail"><div class="detail-inner">
+          <p>This one is on very solid ground — and for older readers, it may be the most valuable point on this whole page. <span style="color:var(--ink);font-weight:600">That regular movement is good for you is as proven as health gets</span>: careful studies show it helps your heart, your blood sugar, your balance, your sleep, and even your mood. You don't need a gym — brisk walking counts.</p>
+          <p>But here's the part most people miss. From around age 50 onward, the body slowly <span style="color:var(--ink);font-weight:600">loses muscle every year</span> (doctors call this <span style="color:var(--ink);font-weight:600">sarcopenia</span>). Less muscle means more falls, more frailty, and losing independence later in life. The single best-proven way to slow it down — or even reverse it — is <span style="color:var(--ink);font-weight:600">working your muscles against some resistance</span>: light weights, resistance bands, or simple things like standing up from a chair again and again. This isn't just for young people at the gym; it matters <em>more</em> as you get older, not less.</p>
+          <p>One honest correction to the usual advice: it's not really about doing hard exercise <em>every single day</em>. <span style="color:var(--ink);font-weight:600">Muscles need rest days to rebuild and grow stronger</span> — so the proven recipe is gentle movement most days, plus muscle work two or three times a week, with days off in between. "Regular" beats "every day."</p>
+          <p style="background:var(--c-proven-bg);border-radius:8px;padding:12px 14px;color:var(--ink);font-size:14.5px">
+            <b>A gentle note if you're starting later in life:</b> begin light, learn the movements properly (a session or two with a trainer or physiotherapist helps a lot), and if you have a heart condition or any health concern, have a quick word with your doctor first. The goal is to feel stronger — not sore or hurt.
+          </p>
+          <p class="verdict">Bottom line: trust this one fully. Move most days, work your muscles a couple of times a week — and the older you are, the more it's worth doing.</p>
+        </div></div>
+      </div>
+    </div>
+
+    <p class="body" style="margin-top:28px;font-style:italic;color:var(--ink-soft)">
+      That's the whole skill — five claims, several very <em>different</em> levels of proof. From here on, every number your calculator gives you comes with one of these labels, so you always know whether you're standing on solid rock or on a guess.
+    </p>
+  </div>
+</section>
+
+<!-- ===== 4.5 GOOD ADVICE, WRONG PERSON ===== -->
+<section id="advice">
+  <div class="wrap">
+    <p class="kicker"><span class="n">★</span> The trickiest case of all</p>
+    <h2>When good advice is still the wrong advice — for you</h2>
+    <p class="lead">The hardest claims to judge aren't the silly ones. They're the ones that sound warm, wise, and reasonable — and often <em>are</em>, just not for the person hearing them. Here's what to watch for.</p>
+
+    <div class="advice-card warm">
+      <h3>An example you've probably heard</h3>
+      <p>Plenty of well-known, well-meaning health voices — Rujuta Diwekar is one popular example in India — give advice that sounds something like this:</p>
+      <p class="advice-quote">"Don't fear your traditional foods. Enjoy the ghee, enjoy a laddoo now and then. Eat what your grandmother ate."</p>
+      <p>And here's the honest part: <span class="em">a lot of that is fair, and even backed by evidence.</span> Heavily processed packaged food really is a bigger problem than traditional home cooking. Extreme dieting and fear of every bite often backfires. Eating in a way you can actually keep up <em>does</em> matter. So this isn't a case of a foolish person saying foolish things. It's something subtler — and more important to understand.</p>
+    </div>
+
+    <div class="advice-card">
+      <h3>So where's the catch?</h3>
+      <p>The catch is the difference between advice for <span class="em">everyone in general</span> and advice for <span class="em">you in particular</span>.</p>
+      <p>"Enjoy a laddoo once in a while" is perfectly fine advice for a healthy 25-year-old who runs around all day. But a very large share of Indian adults — especially over 60 — already have what doctors call <span class="em">metabolic syndrome</span>: things like high blood sugar, rising blood pressure, and extra weight around the middle, often heading toward diabetes. For that person, the <em>same</em> sentence can quietly cause harm.</p>
+      <p>Why? Because two small words do a lot of damage: <span class="em">"once in a while."</span> Nobody defines them. And in real life, "once in a while" slowly turns into "after lunch most days." Advice meant as a rare treat becomes a daily habit — and for someone whose blood sugar is already struggling, that's a real problem, not a harmless joy.</p>
+    </div>
+
+    <div class="advice-card">
+      <h3>The honest middle (this matters too)</h3>
+      <p>Now — let's not swing too far the other way, because that's <em>also</em> a trap. It would be just as wrong to say "if you're older or diabetic, you may never eat a sweet again." That kind of fear-based, never-ever rule is its own form of bad advice, and it usually makes people miserable and rebellious.</p>
+      <p>The truthful answer is the calmer one: <span class="em">if you have blood-sugar or weight concerns, these foods need real, honest moderation — and a quick word with your own doctor — not a cheerful blanket rule from anyone on a screen, including this page.</span></p>
+    </div>
+
+    <div class="advice-card warm">
+      <h3>The one habit that protects you</h3>
+      <p>You don't need to become a scientist, and you don't need to distrust everyone. You just need to ask one simple question before you take <em>any</em> food or health advice — from an influencer, from a relative, or from me:</p>
+      <ul class="checklist">
+        <li>Does this person actually know <span class="em">my</span> blood sugar, my weight, my history — or are they talking to millions of strangers at once?</li>
+        <li>Is this advice for people <em>in general</em>, or for someone in <em>my</em> specific situation?</li>
+        <li>Are vague words like "sometimes" or "a little" quietly turning into "every day" in my kitchen?</li>
+        <li>If I'm not sure — have I asked my own doctor, who can actually check my numbers?</li>
+      </ul>
+      <div class="advice-pull">
+        <b>The simple takeaway:</b> advice for everyone is not the same as advice for you. The warmer and more reasonable a claim sounds, the more it's worth pausing on — not because the person is lying, but because only <em>you</em> (and your doctor) know your own body.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. CALCULATOR ===== -->
+<section id="calc">
+  <div class="wrap">
+    <p class="kicker"><span class="n">05</span> Now your turn</p>
+    <h2>Your own numbers — with an honesty label on each</h2>
+    <p class="lead">Here's the useful part. Fill in your details, and every number comes with a label showing how sure we really are. That's the honest answer to "why 1,800 and not 1,900?" — these are careful <em>estimates</em>, not exact measurements, and they come with a little wiggle room either way.</p>
+
+    <div class="calc-grid">
+      <!-- INPUTS -->
+      <div class="panel" aria-label="Your inputs">
+        <h3>Your details</h3>
+
+        <div class="field">
+          <label>Units</label>
+          <div class="seg" id="units" role="group" aria-label="Units">
+            <button type="button" data-u="metric" class="on">Metric (kg/cm)</button>
+            <button type="button" data-u="imperial">Imperial (lb/in)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Biological sex <span class="hint">— drives BMR &amp; nutrient needs</span></label>
+          <div class="seg" id="sex" role="group" aria-label="Sex">
+            <button type="button" data-s="male" class="on">Male</button>
+            <button type="button" data-s="female">Female</button>
+          </div>
+        </div>
+
+        <div class="field" id="pregRow" style="display:none">
+          <label>Pregnant or breastfeeding? <span class="hint">— this changes several nutrient needs a lot</span></label>
+          <select id="preg">
+            <option value="none">No</option>
+            <option value="preg">Pregnant</option>
+            <option value="lact">Breastfeeding</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="age">Age <span class="hint">— in years</span></label>
+          <input type="number" id="age" min="14" max="100" value="30">
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="height" id="hLab">Height <span class="hint" id="hUnit">cm</span></label>
+            <input type="number" id="height" min="100" max="250" value="175">
+          </div>
+          <div class="field">
+            <label for="weight" id="wLab">Weight <span class="hint" id="wUnit">kg</span></label>
+            <input type="number" id="weight" min="30" max="400" value="75">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="activity">How active are you?</label>
+          <select id="activity">
+            <option value="1.2">Mostly sitting — little or no exercise</option>
+            <option value="1.375" selected>Lightly active — some exercise 1–3 days a week</option>
+            <option value="1.55">Fairly active — exercise 3–5 days a week</option>
+            <option value="1.725">Very active — exercise 6–7 days a week</option>
+            <option value="1.9">Extremely active — hard training or a physical job</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="bodyfat">Body-fat % <span class="hint">— optional; only if you happen to know it</span></label>
+          <input type="number" id="bodyfat" min="3" max="60" placeholder="leave blank if you don't know">
+        </div>
+
+        <div class="field">
+          <label for="goal">What's your goal? <span class="hint">— keep, lose, or gain weight</span></label>
+          <div class="row-unit">
+            <select id="goal">
+              <option value="0" selected>Stay the same weight</option>
+              <option value="-500">Lose weight (eat a little less)</option>
+              <option value="500">Gain weight (eat a little more)</option>
+              <option value="custom">Set my own…</option>
+            </select>
+            <input type="number" id="goalCustom" placeholder="±cal" style="display:none">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="protgkg">How much protein? <span class="hint">— grams per kilo of body weight (see claim above)</span></label>
+          <select id="protgkg">
+            <option value="0.8">0.8 — just enough (the basic minimum)</option>
+            <option value="1.2" selected>1.2 — for staying generally active</option>
+            <option value="1.6">1.6 — for building muscle</option>
+            <option value="2.0">2.0 — losing weight but keeping muscle</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fatpct">How much fat? <span class="hint">— share of calories from fat; carbs make up the rest</span></label>
+          <select id="fatpct">
+            <option value="0.20">A bit less fat (20%)</option>
+            <option value="0.30" selected>A balanced amount (30%)</option>
+            <option value="0.40">A bit more fat (40%)</option>
+          </select>
+        </div>
+
+        <button class="calcbtn" id="run">Show me my numbers</button>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="results" id="out">
+        <div class="placeholder">
+          Fill in your details and press the button.<br>Every result will come with a label showing how sure we are.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>What this is.</b> A tool for learning, first and foremost. The numbers come from well-known, published formulas and official daily nutrient amounts. The honesty labels show how strong the science behind each number really is — they're not a promise about you personally.</p>
+    <p><b>Why the calorie number isn't exact.</b> These formulas were built by studying thousands of people and finding an average. Two people who look identical on paper can still differ by a couple hundred calories a day in real life. So the calculator gives you a sensible estimate <em>with some room either way</em> — that's the honest answer to "why this exact number?" Use it as a starting point, then watch what your weight actually does over 2–3 weeks and adjust.</p>
+    <p><b>This is not medical advice.</b> Pregnancy, breastfeeding, and any health condition can change your needs quite a lot — please talk to your own doctor or a dietitian.</p>
+  </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const state={units:'metric',sex:'male'};
+
+// segmented controls
+function seg(groupId,attr,onPick){
+  $(groupId).querySelectorAll('button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      $(groupId).querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on'); onPick(b.dataset[attr]);
+    });
+  });
+}
+let lastH=175,lastW=75; // remember last entered to convert on toggle
+seg('units','u',u=>{
+  // convert current numbers
+  const h=parseFloat($('height').value)||0, w=parseFloat($('weight').value)||0;
+  if(u==='imperial'&&state.units==='metric'){
+    $('height').value=(h/2.54).toFixed(1); $('weight').value=(w*2.20462).toFixed(1);
+    $('hUnit').textContent='in'; $('wUnit').textContent='lb';
+    $('height').min=39; $('height').max=98; $('weight').min=66; $('weight').max=880;
+  } else if(u==='metric'&&state.units==='imperial'){
+    $('height').value=(h*2.54).toFixed(1); $('weight').value=(w/2.20462).toFixed(1);
+    $('hUnit').textContent='cm'; $('wUnit').textContent='kg';
+    $('height').min=100;$('height').max=250;$('weight').min=30;$('weight').max=400;
+  }
+  state.units=u;
+});
+seg('sex','s',s=>{ state.sex=s; $('pregRow').style.display = s==='female'?'block':'none'; });
+
+$('goal').addEventListener('change',e=>{
+  $('goalCustom').style.display = e.target.value==='custom'?'block':'none';
+});
+
+// ---- DRI micronutrient tables (US Dietary Reference Intakes) ----
+// Values are RDA/AI for adults; simplified by sex + key age brackets + preg/lact.
+// Units noted per nutrient. Flagged items shift most by life-stage.
+function microTargets(sex,age,preg){
+  const female = sex==='female';
+  // base adult (19-50) male defaults; we adjust below
+  const v={};
+  // Vitamins
+  v['Vitamin A']      ={a: female?700:900, u:'µg', f:false};
+  v['Vitamin C']      ={a: female?75:90,  u:'mg', f:false};
+  v['Vitamin D']      ={a: age>70?20:15,  u:'µg', f:false};
+  v['Vitamin E']      ={a:15,              u:'mg', f:false};
+  v['Vitamin K']      ={a: female?90:120, u:'µg', f:false};
+  v['Thiamin (B1)']   ={a: female?1.1:1.2,u:'mg', f:false};
+  v['Riboflavin (B2)']={a: female?1.1:1.3,u:'mg', f:false};
+  v['Niacin (B3)']    ={a: female?14:16,  u:'mg', f:false};
+  v['Vitamin B6']     ={a: age>50?(female?1.5:1.7):1.3, u:'mg', f:false};
+  v['Folate (B9)']    ={a:400,             u:'µg', f:true};
+  v['Vitamin B12']    ={a:2.4,             u:'µg', f:false};
+  v['Pantothenic acid']={a:5,             u:'mg', f:false};
+  v['Biotin']         ={a:30,              u:'µg', f:false};
+  v['Choline']        ={a: female?425:550,u:'mg', f:false};
+  // Minerals
+  v['Calcium']        ={a: (age>50&&female)||age>70?1200:1000, u:'mg', f:true};
+  v['Iron']           ={a: female?(age>50?8:18):8, u:'mg', f:true};
+  v['Magnesium']      ={a: female?(age>30?320:310):(age>30?420:400), u:'mg', f:false};
+  v['Zinc']           ={a: female?8:11,   u:'mg', f:false};
+  v['Phosphorus']     ={a:700,             u:'mg', f:false};
+  v['Potassium']      ={a: female?2600:3400,u:'mg', f:true};
+  v['Sodium']         ={a:1500,            u:'mg', f:false};
+  v['Copper']         ={a:900,             u:'µg', f:false};
+  v['Manganese']      ={a: female?1.8:2.3,u:'mg', f:false};
+  v['Selenium']       ={a:55,              u:'µg', f:false};
+  v['Iodine']         ={a:150,             u:'µg', f:true};
+  v['Chromium']       ={a: female?(age>50?20:25):(age>50?30:35), u:'µg', f:false};
+  v['Molybdenum']     ={a:45,              u:'µg', f:false};
+
+  // pregnancy / lactation overrides (the big movers)
+  if(preg==='preg'){
+    v['Folate (B9)'].a=600; v['Iron'].a=27; v['Iodine'].a=220; v['Calcium'].a=1000;
+    v['Vitamin C'].a=85; v['Vitamin A'].a=770; v['Zinc'].a=11; v['Vitamin B6'].a=1.9;
+    v['Choline'].a=450; v['Magnesium'].a= age>30?360:350; v['Vitamin B12'].a=2.6;
+  } else if(preg==='lact'){
+    v['Folate (B9)'].a=500; v['Iron'].a=9; v['Iodine'].a=290; v['Vitamin C'].a=120;
+    v['Vitamin A'].a=1300; v['Zinc'].a=12; v['Vitamin B6'].a=2.0; v['Choline'].a=550;
+    v['Vitamin B12'].a=2.8;
+  }
+  return v;
+}
+
+function fmt(n){ return n>=100?Math.round(n):(n>=10?n.toFixed(0):n.toFixed(1)); }
+
+$('run').addEventListener('click',()=>{
+  // gather + normalise to metric
+  let h=parseFloat($('height').value), w=parseFloat($('weight').value);
+  const age=parseInt($('age').value);
+  if(!h||!w||!age){ return; }
+  if(state.units==='imperial'){ h=h*2.54; w=w/2.20462; }
+  const sex=state.sex, female=sex==='female';
+  const preg = female ? $('preg').value : 'none';
+  const act=parseFloat($('activity').value);
+  const bf=parseFloat($('bodyfat').value);
+
+  // ---- BMR ----
+  let bmr, bmrMethod, bmrTier, bmrTierLabel;
+  if(!isNaN(bf)&&bf>0&&bf<60){
+    const lbm=w*(1-bf/100);
+    bmr=370+21.6*lbm;
+    bmrMethod='Katch-McArdle (uses lean mass)';
+    bmrTier='strong'; bmrTierLabel='Strong';
+  } else {
+    bmr = female ? (10*w+6.25*h-5*age-161) : (10*w+6.25*h-5*age+5);
+    bmrMethod='Mifflin-St Jeor';
+    bmrTier='strong'; bmrTierLabel='Strong';
+  }
+  bmr=Math.round(bmr);
+
+  // ---- TDEE + goal ----
+  const tdee=Math.round(bmr*act);
+  let goalVal=$('goal').value, adj=0;
+  if(goalVal==='custom'){ adj=parseInt($('goalCustom').value)||0; }
+  else adj=parseInt(goalVal);
+  const target=tdee+adj;
+  const range=Math.round(tdee*0.13); // ±~13% honest error band
+
+  // ---- macros ----
+  const protG=parseFloat($('protgkg').value);
+  const protein=Math.round(w*protG);
+  const fatPct=parseFloat($('fatpct').value);
+  const fatCal=target*fatPct, fat=Math.round(fatCal/9);
+  const protCal=protein*4;
+  const carbCal=Math.max(0,target-protCal-fatCal);
+  const carbs=Math.round(carbCal/4);
+  const tot=protCal+fatCal+carbCal;
+  const pPct=Math.round(protCal/tot*100), fPct=Math.round(fatCal/tot*100), cPct=Math.round(carbCal/tot*100);
+
+  // donut geometry
+  const C=2*Math.PI*52;
+  const segs=[
+    {nm:'Protein',g:protein,pc:pPct,col:'#1f6b4a'},
+    {nm:'Carbs',g:carbs,pc:cPct,col:'#c98a1e'},
+    {nm:'Fat',g:fat,pc:fPct,col:'#7a6f5c'}
+  ];
+  let off=0;
+  const donut=segs.map(s=>{
+    const len=C*(s.pc/100);
+    const el=`<circle r="52" cx="70" cy="70" fill="none" stroke="${s.col}" stroke-width="22"
+      stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`;
+    off+=len; return el;
+  }).join('');
+
+  // ---- micros ----
+  const micros=microTargets(sex,age,preg);
+  const vitaminKeys=['Vitamin A','Vitamin C','Vitamin D','Vitamin E','Vitamin K','Thiamin (B1)','Riboflavin (B2)','Niacin (B3)','Vitamin B6','Folate (B9)','Vitamin B12','Pantothenic acid','Biotin','Choline'];
+  const mineralKeys=['Calcium','Iron','Magnesium','Zinc','Phosphorus','Potassium','Sodium','Copper','Manganese','Selenium','Iodine','Chromium','Molybdenum'];
+  const rowFor=k=>{
+    const m=micros[k];
+    return `<tr><td>${k}${m.f?'<span class="micro-flag">changes with age</span>':''}</td><td class="amt">${fmt(m.a)} ${m.u}</td></tr>`;
+  };
+
+  const out=`
+    <div class="big-nums">
+      <div class="bn">
+        <div class="lab">Calories your body uses at rest</div>
+        <div class="val">${bmr.toLocaleString()}<small> cal/day</small></div>
+        <span class="stamp ${bmrTier}">${bmrTierLabel} — well-tested formula</span>
+      </div>
+      <div class="bn">
+        <div class="lab">Calories you use in a whole day</div>
+        <div class="val">${tdee.toLocaleString()}<small> cal/day</small></div>
+        <span class="stamp suggestive">A good estimate — give or take ${range}</span>
+      </div>
+    </div>
+
+    <div class="bn" style="margin-bottom:4px">
+      <div class="lab">Your daily target ${adj!==0?`(${adj>0?'eating about '+adj+' more':'eating about '+Math.abs(adj)+' less'})`:'(to stay the same weight)'}</div>
+      <div class="val" style="color:var(--c-proven)">${target.toLocaleString()}<small> cal/day</small></div>
+      <span class="stamp proven">Proven — this is how weight works</span>
+      <p style="font-size:13px;color:var(--ink-soft);font-family:var(--mono);margin:10px 0 0;line-height:1.55">
+        The real figure is probably somewhere between <b>${(tdee-range+adj).toLocaleString()} and ${(tdee+range+adj).toLocaleString()}</b>.
+        That's the honest answer to "why this exact number?" — that <em>eating less leads to losing weight</em> is rock-solid; the <em>exact calorie count</em> is only an estimate.
+      </p>
+    </div>
+
+    <p style="font-size:12.5px;color:var(--ink-soft);font-family:var(--mono);margin:14px 0 0;line-height:1.55;border-top:1px dashed var(--line);padding-top:12px">
+      In case you hear these words online: the first number is sometimes called your <b>BMR</b> (calories just to stay alive and rest), and the second your <b>TDEE</b> (calories for your whole day, resting plus moving).
+    </p>
+
+    <div class="blockttl">The three main food groups</div>
+    <div class="macro-wrap">
+      <svg class="donut" width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Split of protein, carbs and fat">
+        ${donut}
+        <text x="70" y="66" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="#46443d">per day</text>
+        <text x="70" y="82" text-anchor="middle" font-family="var(--serif)" font-size="17" font-weight="700" fill="#1c1b18">${target>=1000?(target/1000).toFixed(1)+'k':target}</text>
+      </svg>
+      <div class="macro-legend">
+        <div class="ml"><span class="sw" style="background:#1f6b4a"></span><span class="nm">Protein</span><span class="gm">${protein} g</span><span class="pc">${pPct}%</span></div>
+        <div class="ml"><span class="sw" style="background:#c98a1e"></span><span class="nm">Carbs</span><span class="gm">${carbs} g</span><span class="pc">${cPct}%</span></div>
+        <div class="ml"><span class="sw" style="background:#7a6f5c"></span><span class="nm">Fat</span><span class="gm">${fat} g</span><span class="pc">${fPct}%</span></div>
+      </div>
+    </div>
+    <p class="macro-note">
+      "Macronutrients" is just the fancy word for these three: protein, carbs, and fat.
+      Protein is set here at <b>${protG}g per kilo</b> you weigh — an <b style="color:var(--c-suggestive)">it-depends</b> choice (see the protein claim above).
+      The exact split between them matters far less than your <b>total calories</b> and getting <b>enough protein</b>.
+    </p>
+
+    <div class="blockttl">The bucket — where extra food goes</div>
+    <div class="bucket-block">
+      <div class="bucket-layout">
+        <div class="bucket-stage">
+          <svg class="bucket-svg" id="bkSvg" viewBox="0 0 180 230" role="img" aria-label="Body as a bucket: calories in, calories burned out the drain, surplus overflows as stored fat">
+            <!-- overflow splash (hidden until surplus) -->
+            <g class="splash" id="bkSplashL" opacity="0">
+              <path d="M34 92 C20 104 16 126 20 150 L34 150 C30 128 32 108 44 98 Z" fill="#b23b2e" opacity="0.85"/>
+              <ellipse cx="22" cy="158" rx="13" ry="7" fill="#8a2c22"/>
+              <ellipse cx="30" cy="172" rx="9" ry="5" fill="#b23b2e" opacity="0.7"/>
+            </g>
+            <g class="splash" id="bkSplashR" opacity="0">
+              <path d="M146 92 C160 104 164 126 160 150 L146 150 C150 128 148 108 136 98 Z" fill="#b23b2e" opacity="0.85"/>
+              <ellipse cx="158" cy="158" rx="13" ry="7" fill="#8a2c22"/>
+              <ellipse cx="150" cy="172" rx="9" ry="5" fill="#b23b2e" opacity="0.7"/>
+            </g>
+            <!-- bucket walls -->
+            <path d="M40 80 L52 196 Q53 204 61 204 L119 204 Q127 204 128 196 L140 80" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+            <!-- rim -->
+            <rect x="34" y="74" width="112" height="12" rx="4" fill="var(--bone-2)" stroke="var(--ink)" stroke-width="3"/>
+            <!-- clip for liquid inside bucket -->
+            <clipPath id="bkClip"><path d="M43 84 L54 194 Q54.5 200 60 200 L120 200 Q125.5 200 126 194 L137 84 Z"/></clipPath>
+            <g clip-path="url(#bkClip)">
+              <!-- macro fills, stacked from bottom; heights set by JS -->
+              <rect id="bkFat"  x="40" width="100" fill="#7a6f5c"/>
+              <rect id="bkCarb" x="40" width="100" fill="#c98a1e"/>
+              <rect id="bkProt" x="40" width="100" fill="#1f6b4a"/>
+              <!-- surface shimmer line -->
+              <rect id="bkSurface" x="40" width="100" height="3" fill="rgba(255,255,255,.55)"/>
+            </g>
+            <!-- fill-line marker at capacity (TDEE) -->
+            <line id="bkCapLine" x1="34" x2="146" stroke="var(--c-proven)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text id="bkCapTxt" x="150" font-family="var(--mono)" font-size="8" fill="var(--c-proven)">full line</text>
+            <!-- drain at bottom -->
+            <path d="M84 204 L84 214 Q84 220 90 220 Q96 220 96 214 L96 204" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+            <path id="bkDrainFlow" d="M90 220 L90 230" stroke="var(--c-proven)" stroke-width="3" stroke-dasharray="3 3"/>
+            <text x="90" y="228" text-anchor="start" dx="10" font-family="var(--mono)" font-size="8" fill="var(--c-proven)">used up</text>
+            <!-- tap above -->
+            <path d="M90 60 L90 72" stroke="var(--c-suggestive)" stroke-width="3"/>
+            <text x="90" y="56" text-anchor="middle" font-family="var(--mono)" font-size="8" fill="var(--c-suggestive)">food in →</text>
+          </svg>
+          <div class="bk-legend" style="display:flex;gap:12px;margin-top:6px;font-family:var(--mono);font-size:10px;color:var(--ink-soft)">
+            <span><span style="display:inline-block;width:9px;height:9px;background:#1f6b4a;border-radius:2px;vertical-align:middle"></span> Pro</span>
+            <span><span style="display:inline-block;width:9px;height:9px;background:#c98a1e;border-radius:2px;vertical-align:middle"></span> Carb</span>
+            <span><span style="display:inline-block;width:9px;height:9px;background:#7a6f5c;border-radius:2px;vertical-align:middle"></span> Fat</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="bk-readout">
+            <div class="bk-row intake">
+              <span class="k">Calories going in<small>the food you eat (the tap)</small></span>
+              <span class="v" id="bkInVal">${target.toLocaleString()}</span>
+            </div>
+            <div class="bk-row drain">
+              <span class="k">Calories being used<small>resting + moving (the drain)</small></span>
+              <span class="v" id="bkOutVal">${tdee.toLocaleString()}</span>
+            </div>
+            <div class="bk-row over zero">
+              <span class="k">Spills over → stored as fat<small>the extra your body didn't use</small></span>
+              <span class="v" id="bkOverVal">0</span>
+            </div>
+          </div>
+
+          <div class="bk-slider">
+            <label><span>Slide to change how much you eat</span><span id="bkSlideLabel">just enough</span></label>
+            <input type="range" id="bkSlider" min="${Math.round(tdee*0.6)}" max="${Math.round(tdee*1.8)}" value="${target}" step="10"
+              data-tdee="${tdee}" aria-label="Change how many calories you eat">
+            <div class="bk-ticks">
+              <span>eat less</span><span style="color:var(--c-proven)">▲ the "just enough" line (${tdee.toLocaleString()})</span><span>eat more</span>
+            </div>
+          </div>
+
+          <div class="bk-verdict" id="bkVerdict">Slide it past the line and watch the bucket spill over.</div>
+          <span class="bk-stamp stamp proven" id="bkStamp">Proven — this is how weight works</span>
+        </div>
+      </div>
+
+      <div class="fat-explain">
+        <h4>What actually happens when you eat more than you use</h4>
+        <p><span class="step">1</span>Your food is broken down into simple fuels that travel in your blood. Your body burns whatever it needs <em>right now</em> to keep your heart, lungs and muscles going — that's the "drain" at the bottom of the bucket.</p>
+        <p><span class="step">2</span>Any leftover first tops up a small, quick store of energy in your liver and muscles (its name is <b>glycogen</b>). It fills up fast — and a lot of the weight that jumps around day to day is just this store plus the water it holds, <em>not</em> actual fat.</p>
+        <p><span class="step">3</span>Once that small store is full and there's <em>still</em> energy left over, your body packs the extra away into <b>fat cells</b> for later. This is the spill-over from the bucket — and it comes from <em>all</em> extra calories, not just from eating fatty food.</p>
+        <p><span class="step">4</span>Most of that fat goes just under the skin first. Some of it settles deeper, around your organs — this is the <b>belly fat</b> doctors worry about most <span class="vflag">how much: not fully certain</span>. How much ends up there depends on your genes, your sex, and how big and how long the overeating is. That's why we just call the spill-over "stored fat," not belly fat exactly.</p>
+        <p style="font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);margin-top:4px">It works in reverse too: eat <em>below</em> the line, and your body dips into its fat stores to cover the difference — that's losing weight. The fact that eating less leads to losing fat is the <b style="color:var(--c-proven)">proven</b> part. The exact spot of your "just enough" line is only a careful guess.</p>
+      </div>
+    </div>
+
+    <div class="blockttl">Vitamins &amp; minerals you need each day</div>
+    <p style="font-size:13.5px;color:var(--ink-soft);font-family:var(--mono);margin:-4px 0 14px;line-height:1.55">
+      These are the official daily amounts for a ${female?'woman':'man'}, age ${age}${preg!=='none'?', who is '+(preg==='preg'?'pregnant':'breastfeeding'):''}.
+      Labelled <b style="color:var(--c-strong)">strong</b> — set by panels of experts to keep almost everyone healthy. The tagged rows are the ones that change most with age or life stage.
+    </p>
+    <div class="micro-cat">
+      <h4>Vitamins</h4>
+      <table class="micro"><thead><tr><th>Nutrient</th><th style="text-align:right">Amount per day</th></tr></thead>
+      <tbody>${vitaminKeys.map(rowFor).join('')}</tbody></table>
+    </div>
+    <div class="micro-cat">
+      <h4>Minerals</h4>
+      <table class="micro"><thead><tr><th>Nutrient</th><th style="text-align:right">Amount per day</th></tr></thead>
+      <tbody>${mineralKeys.map(rowFor).join('')}</tbody></table>
+    </div>
+
+    <div class="disclaimer">
+      <b>How to read all this honestly:</b> the big idea — eat less than you use and you lose weight — is as solid as science gets. But the <em>exact</em> calorie number is only an estimate, so the real test is what your weight actually does over 2–3 weeks; adjust from there. The protein and food-group amounts are sensible rules of thumb, not exact rules. The vitamin and mineral amounts are "enough to keep you healthy" levels, not perfect personal targets. ${preg!=='none'?'<b>Being pregnant or breastfeeding changes your needs a lot — please check with your doctor.</b>':''}
+    </div>
+  `;
+  $('out').innerHTML=out;
+  initBucket(tdee, target, {pPct,cPct,fPct});
+  $('out').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+// ---- bucket interactive ----
+function initBucket(tdee, startIntake, ratios){
+  const svgTop=84, svgBottom=200;          // liquid region inside clip
+  const fullH=svgBottom-svgTop;            // px height representing a "full" bucket
+  const capLineY=svgTop+fullH*0.20;        // burn line sits at 80% fill (room to overflow visibly)
+  const capFillH=svgBottom-capLineY;       // px of liquid == TDEE worth of calories
+  const slider=$('bkSlider');
+  if(!slider) return;
+
+  // place the static burn-line marker
+  $('bkCapLine').setAttribute('y1',capLineY); $('bkCapLine').setAttribute('y2',capLineY);
+  $('bkCapTxt').setAttribute('y',capLineY-2);
+
+  function render(intake){
+    const over=Math.max(0,intake-tdee);
+    const deficit=Math.max(0,tdee-intake);
+    // liquid height: proportional to intake, capped at the brim (capFillH maps to tdee)
+    const filled=Math.min(intake,tdee)/tdee;             // 0..1 up to the burn line
+    let liquidH=filled*capFillH;
+    // when in surplus, fill rises slightly above burn line toward the rim before overflowing
+    if(over>0){
+      const aboveRoom=capLineY-svgTop;                   // px between burn line and rim
+      const surplusFrac=Math.min(1,over/(tdee*0.8));     // how far over (relative)
+      liquidH=capFillH + aboveRoom*surplusFrac;
+    }
+    const topY=svgBottom-liquidH;
+
+    // stack macros within the liquid (proportional)
+    const pH=liquidH*ratios.pPct/100, cH=liquidH*ratios.cPct/100, fH=liquidH*ratios.fPct/100;
+    let y=svgBottom;
+    const setRect=(el,h)=>{ const r=$(el); r.setAttribute('y',y-h); r.setAttribute('height',Math.max(0,h)); y-=h; };
+    setRect('bkFat',fH); setRect('bkCarb',cH); setRect('bkProt',pH);
+    $('bkSurface').setAttribute('y',topY);
+
+    // splash visibility scales with overflow
+    const splashOp = over>0 ? Math.min(1,0.3+over/(tdee*0.5)) : 0;
+    $('bkSplashL').setAttribute('opacity',splashOp);
+    $('bkSplashR').setAttribute('opacity',splashOp);
+
+    // numbers
+    $('bkInVal').textContent=Math.round(intake).toLocaleString();
+    const overRow=document.querySelector('.bk-row.over');
+    const overEl=$('bkOverVal');
+    if(over>0){ overEl.textContent='+'+over.toLocaleString()+' cal'; overRow.classList.remove('zero'); }
+    else if(deficit>0){ overEl.textContent='−'+deficit.toLocaleString()+' (burning fat)'; overRow.classList.add('zero'); }
+    else { overEl.textContent='0 — balanced'; overRow.classList.add('zero'); }
+
+    // verdict + label + stamp
+    const v=$('bkVerdict'), lbl=$('bkSlideLabel'), stamp=$('bkStamp');
+    const fatPerDay = over>0 ? (over/3500*453.6).toFixed(0) : 0; // ~3500 kcal/lb → grams/day
+    if(over>0){
+      lbl.textContent='+'+over.toLocaleString()+' extra';
+      v.style.borderColor='#b23b2e';
+      v.innerHTML=`You're eating <b style="color:#b23b2e">more than your body uses</b>, so the bucket spills over. About <b>${over.toLocaleString()} extra calories a day</b> get stored — roughly <b>${fatPerDay} grams of fat a day</b> if you kept this up (around ${(fatPerDay*7/1000).toFixed(2)} kg a week).`;
+      stamp.textContent='Proven — extra food gets stored'; stamp.className='bk-stamp stamp proven';
+    } else if(deficit>0){
+      lbl.textContent='−'+deficit.toLocaleString()+' less';
+      v.style.borderColor='var(--c-proven)';
+      v.innerHTML=`You're eating <b style="color:var(--c-proven)">less than your body uses</b>. Nothing spills over — instead your body makes up the <b>${deficit.toLocaleString()} calorie</b> gap by burning its own stored fat. This is exactly how losing weight works.`;
+      stamp.textContent='Proven — this is how you lose fat'; stamp.className='bk-stamp stamp proven';
+    } else {
+      lbl.textContent='just enough';
+      v.style.borderColor='var(--line-2)';
+      v.innerHTML=`You're eating <b>just as much as your body uses</b>. The bucket stays level — nothing spills over, nothing gets burned off. Your weight holds steady.`;
+      stamp.textContent='Proven — this is how weight works'; stamp.className='bk-stamp stamp proven';
+    }
+  }
+
+  slider.addEventListener('input',e=>render(parseFloat(e.target.value)));
+  render(startIntake);
+}
+
+// claim accordions
+document.querySelectorAll('.claim .top').forEach(t=>{
+  t.addEventListener('click',()=>{
+    const c=t.closest('.claim'); const d=c.querySelector('.detail');
+    const open=c.classList.toggle('open');
+    d.style.maxHeight = open ? d.querySelector('.detail-inner').scrollHeight+24+'px' : '0';
+  });
+  t.setAttribute('tabindex','0');
+  t.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();t.click();} });
+});
+</script>
+</body>
+</html>
